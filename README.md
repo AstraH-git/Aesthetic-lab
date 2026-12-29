@@ -1,70 +1,75 @@
 <div align="center">
+  <img src="Assets/Banners/aesthetic-lab-banner.png" alt="Aesthetic-lab — Build. Experiment. Refine." width="100%" />
 
-# ✦ Aesthetic Lab
+  <h1>Aesthetic-lab</h1>
+  <p><strong>Build · Experiment · Refine</strong></p>
+  <p>A personal development lab for Minecraft projects, server experiments, tools, and ideas worth bringing to life.</p>
 
-### A tiny, zero-dependency workspace for testing, building, and running code.
-
-<br>
-
-![Python](https://img.shields.io/badge/Python-3.10%2B-7c83fd?style=for-the-badge&logo=python&logoColor=white)
-![Dependencies](https://img.shields.io/badge/Dependencies-None-48c78e?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-f4a261?style=for-the-badge)
-
-<br>
-
-**Write simply. Check thoroughly. Run anywhere.**
-
+  ![Status](https://img.shields.io/badge/status-experimental-A78BFA?style=for-the-badge&labelColor=111827)
+  ![Focus](https://img.shields.io/badge/focus-build%20%26%20explore-67E8F9?style=for-the-badge&labelColor=111827)
+  ![Platform](https://img.shields.io/badge/platform-GitHub%20Codespaces-8B5CF6?style=for-the-badge&labelColor=111827)
 </div>
 
 ---
 
-## What is this?
+## ✦ About the lab
 
-A clean little starter project with a complete development loop: run the app,
-execute unit tests, and compile the code using familiar `make` commands. It
-uses only the Python standard library, so there is nothing extra to install.
+Aesthetic-lab is where experiments become projects. It brings together game-server development, custom Minecraft features, automation, and small utilities in one organised workspace.
 
-## Quick start
+The goal is simple: keep things **functional, documented, and thoughtfully designed**.
 
-```bash
-git clone https://github.com/AstraH-git/aesthetic-testing-build-execution.git
-cd aesthetic-testing-build-execution
-```
+## ⌘ Projects
 
-| Goal | Command |
-| --- | --- |
-| Run the app | `make run` |
-| Run the tests | `make test` |
-| Build / compile | `make build` |
+| Project | Description | Stack / environment |
+|---|---|---|
+| **Paper 26.3 Server** | A private Minecraft server hosted from GitHub Codespaces, with Tailscale connectivity. | Paper · Java · Tailscale |
+| **StructureTraders** | A custom server plugin for structure-themed villager trades and structure placement. | Java · Paper API |
+| **Experiments** | A home for prototypes, tests, and ideas that are still taking shape. | In progress |
 
-You can also run each step directly:
+> Project status and implementation details may change as the lab evolves.
 
-```bash
-python app.py
-python -m unittest discover -s tests -v
-python -m compileall -q app.py tests
-```
-
-## Project map
+## ◈ Workspace
 
 ```text
-.
-├── app.py          # Small command-line app
-├── tests/
-│   └── test_app.py # Focused unit tests
-└── Makefile        # run · test · build
+Aesthetic-lab/
+├── Paper-29.12/
+│   ├── server/              # Paper server, worlds, plugins and configuration
+│   └── StructureTraders/    # Plugin source project, if kept alongside the server
+├── Assets/                  # Banners, icons and visual resources
+├── Documentation/           # Notes, guides and setup documentation
+└── README.md
 ```
 
-## Make it yours
+Keep generated server data (worlds, logs, caches, runtime libraries, and local configuration) out of Git unless there's a specific reason to version it.
 
-Change the example in `app.py`, add tests under `tests/`, then use `make test`
-and `make build` to keep your changes in shape. The Makefile is intentionally
-small and easy to adapt to another language or toolchain.
+## ⚡ Tech & tools
+
+<p>
+  <img alt="Java" src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
+  <img alt="Paper" src="https://img.shields.io/badge/Paper-26.3-23A55A?style=flat-square" />
+  <img alt="GitHub Codespaces" src="https://img.shields.io/badge/GitHub-Codespaces-181717?style=flat-square&logo=github" />
+  <img alt="Tailscale" src="https://img.shields.io/badge/Tailscale-private%20network-242424?style=flat-square&logo=tailscale" />
+  <img alt="Git" src="https://img.shields.io/badge/Git-version%20control-F05032?style=flat-square&logo=git&logoColor=white" />
+</p>
+
+## ✧ Design language
+
+Aesthetic-lab uses a consistent visual identity across projects:
+
+- **Midnight** — `#0D1117`
+- **Violet** — `#A78BFA`
+- **Electric cyan** — `#67E8F9`
+- **Soft white** — `#E6EDF3`
+
+Minimal layouts, clear naming, useful documentation, and no decoration without a purpose.
+
+## ↗ Explore
+
+- Browse the [Paper-29.12 workspace](Paper-29.12/)
+- Explore the repository history in the **Commits** tab on GitHub.
 
 ---
 
 <div align="center">
-
-Made for experiments, prototypes, and learning — keep it simple and ship it.
-
+  <sub>Made with curiosity, caffeine, and a willingness to experiment. ✦</sub>
 </div>
