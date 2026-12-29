@@ -1,0 +1,150 @@
+name: Aesthetic-lab CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository:
+    name: Repository integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify core documentation and project directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          required_files=(
+            README.md
+            Documentation/README.md
+            Documentation/Roadmap.md
+            Documentation/Repository-Guide.md
+            Documentation/AI-Help.md
+          )
+          for file in "${required_files[@]}"; do
+            if [[ ! -s "$file" ]]; then
+              echo "::error file=$file::Required file is missing or empty"
+              exit 1
+            fi
+            echo "OK: $file"
+          done
+
+          required_dirs=(Python Rust HTML Assets Paper-29.12 .github/workflows)
+          for dir in "${required_dirs[@]}"; do
+            if [[ ! -d "$dir" ]]; then
+              echo "::error::$dir is missing"
+              exit 1
+            fi
+            echo "OK: $dir/"
+          done
+
+      - name: Check for accidentally committed archives and generated world data
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find . -path './.git' -prune -o -type f \( -name '*.mca' -o -name '*.log' \) -print | grep -q .; then
+            echo "::error::Generated Minecraft region or log files appear to be tracked in the repository."
+            exit 1
+          fi
+          echo "No Minecraft region or log files found."
+
+  python:
+    name: Python checks
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('Python/**/*.py') != '' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python sources
+        run: python -m compileall -q Python
+      - name: Run pytest when tests exist
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find Python -type f \( -name 'test_*.py' -o -name '*_test.py' \) -print -quit | grep -q .; then
+            python -m pip install --upgrade pytest
+            python -m pytest Python -q
+          else
+            echo "No Python tests found; syntax compilation passed."
+          fi
+
+  rust:
+    name: Rust checks
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('Rust/**/Cargo.toml') != '' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Check formatting and run tests for each Cargo project
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' manifest; do
+            echo "=== Checking $manifest ==="
+            cargo fmt --manifest-path "$manifest" --all -- --check
+            cargo test --manifest-path "$manifest" --all-targets
+          done < <(find Rust -name Cargo.toml -print0)
+
+  html:
+    name: HTML checks
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('HTML/**/*.html') != '' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Verify HTML files are non-empty
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            test -s "$file" || { echo "::error file=$file::HTML file is empty"; exit 1; }
+            echo "OK: $file"
+            count=$((count + 1))
+          done < <(find HTML -type f -name '*.html' -print0)
+          echo "Checked $count HTML file(s)."
+
+  paper-plugin:
+    name: Paper plugin build
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('Paper-29.12/StructureTraders/**/build.gradle', 'Paper-29.12/StructureTraders/**/build.gradle.kts', 'Paper-29.12/StructureTraders/**/gradlew') != '' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build StructureTraders when Gradle project exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          project='Paper-29.12/StructureTraders'
+          if [[ -x "$project/gradlew" ]]; then
+            (cd "$project" && ./gradlew --no-daemon build)
+          elif [[ -f "$project/build.gradle" || -f "$project/build.gradle.kts" ]]; then
+            (cd "$project" && gradle --no-daemon build)
+          else
+            echo "No Gradle build file found at $project; nothing to build."
+          fi
