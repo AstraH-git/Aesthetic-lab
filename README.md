@@ -1,8 +1,6 @@
 <div align="center">
   <img src="Assets/Banners/aesthetic-lab-banner.png" alt="Aesthetic-lab — Build. Experiment. Refine." width="100%" />
 
-  <h1>✦ A E S T H E T I C - L A B</h1>
-  <h3>BUILD&nbsp; · &nbsp;EXPERIMENT&nbsp; · &nbsp;REFINE</h3>
   <p><i>A small digital studio for ambitious ideas, useful tools, playful experiments, and beautifully engineered software.</i></p>
 
   <img src="https://img.shields.io/badge/STATUS-EXPERIMENTAL-A78BFA?style=for-the-badge&labelColor=0D1117" alt="Experimental" />
@@ -79,7 +77,7 @@ A catalogue of active work and ideas in the pipeline. **Planned** means the conc
       <img src="https://img.shields.io/badge/Plugin-Minecraft-16A34A?style=flat-square" alt="Minecraft plugin" />
     </td>
     <td align="center">
-      <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-A78BFA?style=for-the-badge" alt="In development" />
+      <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-A78BFA?style=for-the-badge" alt="Testing" />
       <br /><br />
       <sub>PLUGIN PROJECT</sub>
     </td>
@@ -97,7 +95,7 @@ Small, practical tools with a focus on automation, file handling, and useful API
       Scan a folder and turn its contents into a readable report: file counts, extensions, largest files, folder sizes, and a quick overview of where storage is going.
       <br /><sub>CONCEPT LOGGED · 29 DEC 2026</sub>
     </td>
-    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Planned" /></td>
+    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Brewing" /></td>
   </tr>
   <tr>
     <td>
@@ -105,7 +103,7 @@ Small, practical tools with a focus on automation, file handling, and useful API
       Search for words or phrases across every text file in a chosen folder. Show matching lines, filenames, and context without opening files one by one.
       <br /><sub>CONCEPT LOGGED · 29 DEC 2026</sub>
     </td>
-    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Planned" /></td>
+    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Cooking" /></td>
   </tr>
   <tr>
     <td>
@@ -113,7 +111,7 @@ Small, practical tools with a focus on automation, file handling, and useful API
       A lightweight weather client that consumes a weather API and presents current conditions, forecasts, location search, and clean summaries.
       <br /><sub>CONCEPT LOGGED · 29 DEC 2026</sub>
     </td>
-    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Planned" /></td>
+    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Blending" /></td>
   </tr>
 </table>
 
@@ -128,7 +126,7 @@ Performance-minded applications exploring native speed, responsive interfaces, a
       A modular personal dashboard for notes, pages, tasks, and structured information. A calm workspace with fast search and a flexible layout.
       <br /><sub>CONCEPT LOGGED · 29 DEC 2026</sub>
     </td>
-    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Planned" /></td>
+    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Brewing" /></td>
   </tr>
   <tr>
     <td>
@@ -136,7 +134,7 @@ Performance-minded applications exploring native speed, responsive interfaces, a
       An experiment in high-speed spreadsheet workflows: quick data loading, keyboard-first editing, filtering, sorting, and responsive handling of large tables.
       <br /><sub>CONCEPT LOGGED · 29 DEC 2026</sub>
     </td>
-    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Planned" /></td>
+    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Cooking" /></td>
   </tr>
 </table>
 
@@ -151,7 +149,7 @@ Browser experiences where interaction and visual design are just as important as
       An immersive Mount Everest-inspired aerial experience, with sweeping mountain views, cinematic movement, and a drone-like camera perspective.
       <br /><sub>CONCEPT LOGGED · 29 DEC 2026</sub>
     </td>
-    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Planned" /></td>
+    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Blending" /></td>
   </tr>
   <tr>
     <td>
@@ -159,7 +157,7 @@ Browser experiences where interaction and visual design are just as important as
       A simple browser game: guide a Mercedes-inspired car through traffic, protect the convoy, avoid obstacles, and see how far you can make it.
       <br /><sub>CONCEPT LOGGED · 29 DEC 2026</sub>
     </td>
-    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Planned" /></td>
+    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Steaming" /></td>
   </tr>
   <tr>
     <td>
@@ -167,7 +165,7 @@ Browser experiences where interaction and visual design are just as important as
       A browser-based phone customiser. Experiment with finishes, colours, camera layouts, wallpapers, and a polished product-preview interface.
       <br /><sub>CONCEPT LOGGED · 29 DEC 2026</sub>
     </td>
-    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Planned" /></td>
+    <td align="center"><img src="https://img.shields.io/badge/PLANNED-A78BFA?style=for-the-badge" alt="Plating" /></td>
   </tr>
 </table>
 
