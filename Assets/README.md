@@ -1,5 +1,11 @@
-# Assets
+# Aesthetic-lab Assets
 
-Shared visual assets for the repository: banners, icons, screenshots, and project media.
+Shared visual resources for the repository.
 
-Each project lives in its own folder and maintains its own README, source, tests, and documentation.
+- `Banners/` — repository and project banners.
+- `Icons/` — logos and interface icons.
+- `Screenshots/` — genuine project screenshots and demonstrations.
+- `Branding/` — colour, typography and identity references.
+- `README-Previews/` — approved README preview exports.
+
+Only add assets that are actually used or intentionally retained. Record source and licence details for third-party assets. Ask before generating new imagery.
