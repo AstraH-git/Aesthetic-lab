@@ -1,0 +1,53 @@
+name: Repository Health
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: Check repository structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify core folders and documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          required_paths=(
+            "Python"
+            "Rust"
+            "HTML"
+            "Assets"
+            "Documentation"
+            ".github/workflows"
+            "README.md"
+            "Documentation/Roadmap.md"
+            "Documentation/Repository-Guide.md"
+            "Documentation/AI-Help.md"
+          )
+
+          missing=0
+          for path in "${required_paths[@]}"; do
+            if [[ -e "$path" ]]; then
+              echo "PASS  $path"
+            else
+              echo "MISSING  $path"
+              missing=1
+            fi
+          done
+
+          if [[ "$missing" -ne 0 ]]; then
+            echo "One or more expected repository paths are missing."
+            exit 1
+          fi
+
+          echo "Repository structure looks good."

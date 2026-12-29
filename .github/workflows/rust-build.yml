@@ -1,0 +1,69 @@
+name: Rust Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Rust/**/*.rs"
+      - "Rust/**/Cargo.toml"
+      - "Rust/**/Cargo.lock"
+      - "Rust/**/rust-toolchain*"
+      - ".github/workflows/rust-build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "Rust/**/*.rs"
+      - "Rust/**/Cargo.toml"
+      - "Rust/**/Cargo.lock"
+      - "Rust/**/rust-toolchain*"
+      - ".github/workflows/rust-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Format, build and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Detect Cargo projects
+        id: projects
+        shell: bash
+        run: |
+          if find Rust -name Cargo.toml -not -path '*/target/*' -print -quit | grep -q .; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Explain empty project state
+        if: steps.projects.outputs.present != 'true'
+        run: echo "No Cargo.toml files exist yet; Rust checks are not applicable."
+
+      - name: Check formatting
+        if: steps.projects.outputs.present == 'true'
+        shell: bash
+        run: |
+          while IFS= read -r manifest; do
+            project_dir="$(dirname "$manifest")"
+            echo "Checking formatting: $project_dir"
+            cargo fmt --manifest-path "$manifest" --all -- --check
+          done < <(find Rust -name Cargo.toml -not -path '*/target/*' -print)
+
+      - name: Build and test Cargo projects
+        if: steps.projects.outputs.present == 'true'
+        shell: bash
+        run: |
+          while IFS= read -r manifest; do
+            echo "Building: $manifest"
+            cargo test --manifest-path "$manifest" --all-targets
+          done < <(find Rust -name Cargo.toml -not -path '*/target/*' -print)
