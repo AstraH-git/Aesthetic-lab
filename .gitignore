@@ -1,0 +1,24 @@
+
+# --- Aesthetic-lab local and generated files ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+target/
+dist/
+node_modules/
+.DS_Store
+
+# Paper runtime data: keep worlds, logs, caches, and downloaded server files out of Git.
+Paper-29.12/server/world/
+Paper-29.12/server/world_*/
+Paper-29.12/server/logs/
+Paper-29.12/server/cache/
+Paper-29.12/server/.paper/
+Paper-29.12/server/libraries/
+Paper-29.12/server/versions/
+Paper-29.12/server/plugins/*.jar
+Paper-29.12/server/*.jar
