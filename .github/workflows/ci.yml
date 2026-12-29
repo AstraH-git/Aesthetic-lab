@@ -3,6 +3,8 @@ name: Aesthetic-lab CI
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +15,47 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  detect:
+    name: Detect project sources
+    runs-on: ubuntu-latest
+    outputs:
+      python: ${{ steps.detect.outputs.python }}
+      rust: ${{ steps.detect.outputs.rust }}
+      html: ${{ steps.detect.outputs.html }}
+      paper: ${{ steps.detect.outputs.paper }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Detect source projects
+        id: detect
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find Python -type f -name '*.py' -print -quit 2>/dev/null | grep -q .; then
+            echo 'python=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'python=false' >> "$GITHUB_OUTPUT"
+          fi
+
+          if find Rust -type f -name 'Cargo.toml' -print -quit 2>/dev/null | grep -q .; then
+            echo 'rust=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'rust=false' >> "$GITHUB_OUTPUT"
+          fi
+
+          if find HTML -type f -name '*.html' -print -quit 2>/dev/null | grep -q .; then
+            echo 'html=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'html=false' >> "$GITHUB_OUTPUT"
+          fi
+
+          if find Paper-29.12/StructureTraders -type f \( -name 'build.gradle' -o -name 'build.gradle.kts' -o -name 'gradlew' \) -print -quit 2>/dev/null | grep -q .; then
+            echo 'paper=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'paper=false' >> "$GITHUB_OUTPUT"
+          fi
+
   repository:
     name: Repository integrity
     runs-on: ubuntu-latest
@@ -48,20 +91,21 @@ jobs:
             echo "OK: $dir/"
           done
 
-      - name: Check for accidentally committed archives and generated world data
+      - name: Check for committed Minecraft world data and logs
         shell: bash
         run: |
           set -euo pipefail
           if find . -path './.git' -prune -o -type f \( -name '*.mca' -o -name '*.log' \) -print | grep -q .; then
-            echo "::error::Generated Minecraft region or log files appear to be tracked in the repository."
+            echo "::error::Generated Minecraft region or log files appear in the repository."
             exit 1
           fi
           echo "No Minecraft region or log files found."
 
   python:
     name: Python checks
+    needs: detect
+    if: needs.detect.outputs.python == 'true'
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('Python/**/*.py') != '' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -84,8 +128,9 @@ jobs:
 
   rust:
     name: Rust checks
+    needs: detect
+    if: needs.detect.outputs.rust == 'true'
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('Rust/**/Cargo.toml') != '' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -105,8 +150,9 @@ jobs:
 
   html:
     name: HTML checks
+    needs: detect
+    if: needs.detect.outputs.html == 'true'
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('HTML/**/*.html') != '' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -124,8 +170,9 @@ jobs:
 
   paper-plugin:
     name: Paper plugin build
+    needs: detect
+    if: needs.detect.outputs.paper == 'true'
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('Paper-29.12/StructureTraders/**/build.gradle', 'Paper-29.12/StructureTraders/**/build.gradle.kts', 'Paper-29.12/StructureTraders/**/gradlew') != '' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -136,7 +183,7 @@ jobs:
           java-version: '25'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build StructureTraders when Gradle project exists
+      - name: Build StructureTraders
         shell: bash
         run: |
           set -euo pipefail
@@ -146,5 +193,5 @@ jobs:
           elif [[ -f "$project/build.gradle" || -f "$project/build.gradle.kts" ]]; then
             (cd "$project" && gradle --no-daemon build)
           else
-            echo "No Gradle build file found at $project; nothing to build."
+            echo "No Gradle build file found; nothing to build."
           fi
