@@ -1,0 +1,39 @@
+name: Publish Aesthetic UI
+
+on:
+  push:
+    tags:
+      - "aesthetic-ui-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: Publish npm package
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/aesthetic-ui
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@astrah-git"
+
+      - name: Validate package
+        run: |
+          node --check src/aesthetic-ui.js
+          npm pack --dry-run
+
+      - name: Publish to GitHub Packages
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

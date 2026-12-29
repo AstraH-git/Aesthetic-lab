@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aesthetic UI — Component preview</title>
+  <link rel="stylesheet" href="../src/aesthetic-ui.css">
+  <style>
+    body { padding-block: 3rem; }
+    .preview { max-width: 52rem; }
+    .swatches { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .swatch { width:2rem; height:2rem; border-radius:.6rem; border:1px solid var(--au-border); background:var(--swatch); }
+  </style>
+</head>
+<body>
+  <main class="au-shell au-stack preview" style="--au-stack-gap:1.5rem">
+    <header class="au-cluster" style="justify-content:space-between">
+      <span class="au-badge au-badge--accent">AESTHETIC-LAB / PACKAGE 001</span>
+      <button class="au-button au-button--secondary au-button--sm" id="theme">Toggle theme</button>
+    </header>
+    <section class="au-stack">
+      <h1 class="au-heading">Make room for good ideas.</h1>
+      <p class="au-muted">A quiet, precise UI foundation for the web. No framework. No runtime dependencies. Just useful building blocks.</p>
+      <div class="au-cluster">
+        <button class="au-button au-button--primary" id="toast">Show a toast</button>
+        <button class="au-button au-button--secondary">Secondary action</button>
+        <span class="au-badge au-badge--success">Ready to explore</span>
+      </div>
+    </section>
+    <hr class="au-divider">
+    <section class="au-grid">
+      <article class="au-card au-stack">
+        <span class="au-badge au-badge--accent">01 / Surface</span>
+        <h2 class="au-card__title">Thoughtful defaults</h2>
+        <p class="au-card__description">A restrained palette, comfortable spacing and soft edges help content take the lead.</p>
+      </article>
+      <article class="au-card au-stack">
+        <span class="au-badge au-badge--info">02 / Progress</span>
+        <h2 class="au-card__title">Small details matter</h2>
+        <div class="au-progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span class="au-progress__bar" style="--au-progress:72%"></span></div>
+        <p class="au-muted">72% complete</p>
+      </article>
+    </section>
+    <section class="au-card au-stack">
+      <h2 class="au-card__title">A simple field</h2>
+      <label class="au-field">Project name
+        <input class="au-input" placeholder="Something wonderful">
+        <span class="au-field__hint">A small example of the form styles.</span>
+      </label>
+      <div class="au-alert au-alert--success">Everything is looking good.</div>
+    </section>
+    <footer class="au-muted">Aesthetic UI · v1.0.0 · Part of Aesthetic-lab</footer>
+  </main>
+  <script type="module">
+    import { toggleTheme, showToast } from "../src/aesthetic-ui.js";
+    document.querySelector("#theme").addEventListener("click", toggleTheme);
+    document.querySelector("#toast").addEventListener("click", () => showToast("Aesthetic UI is ready.", { tone: "success" }));
+  </script>
+</body>
+</html>

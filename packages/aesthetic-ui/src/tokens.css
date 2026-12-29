@@ -1,0 +1,77 @@
+/*
+ * Aesthetic UI — design tokens
+ * Override these custom properties to theme your application.
+ */
+:root {
+  color-scheme: light;
+  --au-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --au-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --au-bg: #f7f7fa;
+  --au-surface: #ffffff;
+  --au-surface-raised: #ffffff;
+  --au-surface-muted: #f0eff5;
+  --au-text: #20202a;
+  --au-text-muted: #707080;
+  --au-border: #e5e3ec;
+
+  --au-accent: #7257d8;
+  --au-accent-hover: #6045c5;
+  --au-accent-soft: #eeeaff;
+  --au-accent-contrast: #ffffff;
+  --au-success: #18865b;
+  --au-success-soft: #e8f6ef;
+  --au-warning: #a56812;
+  --au-warning-soft: #fff5df;
+  --au-danger: #c04454;
+  --au-danger-soft: #fff0f1;
+  --au-info: #2876a8;
+  --au-info-soft: #eaf5fc;
+
+  --au-radius-sm: 0.5rem;
+  --au-radius-md: 0.8rem;
+  --au-radius-lg: 1.15rem;
+  --au-radius-pill: 999px;
+
+  --au-space-1: 0.25rem;
+  --au-space-2: 0.5rem;
+  --au-space-3: 0.75rem;
+  --au-space-4: 1rem;
+  --au-space-5: 1.25rem;
+  --au-space-6: 1.5rem;
+  --au-space-8: 2rem;
+  --au-space-10: 2.5rem;
+  --au-space-12: 3rem;
+
+  --au-shadow-sm: 0 1px 2px rgb(25 20 50 / 5%);
+  --au-shadow-md: 0 12px 32px rgb(25 20 50 / 8%);
+  --au-focus: 0 0 0 3px rgb(114 87 216 / 24%);
+  --au-transition: 160ms ease;
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+  --au-bg: #111116;
+  --au-surface: #191920;
+  --au-surface-raised: #20202a;
+  --au-surface-muted: #252530;
+  --au-text: #f0eff6;
+  --au-text-muted: #aaa8b8;
+  --au-border: #343340;
+  --au-accent: #a895ff;
+  --au-accent-hover: #b9aaff;
+  --au-accent-soft: #30294c;
+  --au-accent-contrast: #171321;
+  --au-success: #65d6a1;
+  --au-success-soft: #1d382e;
+  --au-warning: #f0c36b;
+  --au-warning-soft: #3b3020;
+  --au-danger: #ff8793;
+  --au-danger-soft: #40252b;
+  --au-info: #7dc7f1;
+  --au-info-soft: #1d3442;
+  --au-shadow-sm: 0 1px 2px rgb(0 0 0 / 18%);
+  --au-shadow-md: 0 12px 32px rgb(0 0 0 / 24%);
+  --au-focus: 0 0 0 3px rgb(168 149 255 / 30%);
+}

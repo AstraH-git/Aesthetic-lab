@@ -1,0 +1,64 @@
+/* Aesthetic UI — components */
+.au-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.65rem; padding: .65rem 1rem;
+  border: 1px solid transparent; border-radius: var(--au-radius-md);
+  font: 600 .925rem/1 var(--au-font-sans); text-decoration: none; cursor: pointer;
+  transition: background var(--au-transition), border-color var(--au-transition), transform var(--au-transition);
+}
+.au-button:hover { transform: translateY(-1px); }
+.au-button:active { transform: translateY(0); }
+.au-button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.au-button--primary { background: var(--au-accent); color: var(--au-accent-contrast); }
+.au-button--primary:hover { background: var(--au-accent-hover); }
+.au-button--secondary { background: var(--au-surface); color: var(--au-text); border-color: var(--au-border); }
+.au-button--secondary:hover { background: var(--au-surface-muted); }
+.au-button--ghost { background: transparent; color: var(--au-text-muted); }
+.au-button--ghost:hover { background: var(--au-surface-muted); color: var(--au-text); }
+.au-button--danger { background: var(--au-danger); color: white; }
+.au-button--sm { min-height: 2.1rem; padding: .5rem .75rem; font-size: .82rem; }
+.au-button--lg { min-height: 3.1rem; padding: .85rem 1.25rem; }
+
+.au-card {
+  padding: var(--au-space-6); background: var(--au-surface);
+  border: 1px solid var(--au-border); border-radius: var(--au-radius-lg);
+  box-shadow: var(--au-shadow-sm);
+}
+.au-card--raised { box-shadow: var(--au-shadow-md); }
+.au-card__title { margin: 0; color: var(--au-text); font-size: 1.1rem; font-weight: 650; }
+.au-card__description { margin: .4rem 0 0; color: var(--au-text-muted); line-height: 1.65; }
+
+.au-badge {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .32rem .6rem;
+  border-radius: var(--au-radius-pill); background: var(--au-surface-muted);
+  color: var(--au-text-muted); font: 650 .75rem/1 var(--au-font-sans);
+}
+.au-badge--accent { background: var(--au-accent-soft); color: var(--au-accent); }
+.au-badge--success { background: var(--au-success-soft); color: var(--au-success); }
+.au-badge--warning { background: var(--au-warning-soft); color: var(--au-warning); }
+.au-badge--danger { background: var(--au-danger-soft); color: var(--au-danger); }
+.au-badge--info { background: var(--au-info-soft); color: var(--au-info); }
+
+.au-alert { padding: .9rem 1rem; border: 1px solid var(--au-border); border-radius: var(--au-radius-md); background: var(--au-surface-muted); color: var(--au-text); }
+.au-alert--success { border-color: color-mix(in srgb, var(--au-success) 30%, var(--au-border)); background: var(--au-success-soft); }
+.au-alert--warning { border-color: color-mix(in srgb, var(--au-warning) 30%, var(--au-border)); background: var(--au-warning-soft); }
+.au-alert--danger { border-color: color-mix(in srgb, var(--au-danger) 30%, var(--au-border)); background: var(--au-danger-soft); }
+.au-alert--info { border-color: color-mix(in srgb, var(--au-info) 30%, var(--au-border)); background: var(--au-info-soft); }
+
+.au-field { display: grid; gap: .4rem; color: var(--au-text); font-size: .9rem; font-weight: 600; }
+.au-input, .au-select, .au-textarea {
+  width: 100%; min-height: 2.7rem; padding: .7rem .8rem;
+  border: 1px solid var(--au-border); border-radius: var(--au-radius-md);
+  background: var(--au-surface); color: var(--au-text); font: 400 .95rem var(--au-font-sans);
+}
+.au-textarea { min-height: 7rem; resize: vertical; }
+.au-input::placeholder, .au-textarea::placeholder { color: var(--au-text-muted); }
+.au-field__hint { color: var(--au-text-muted); font-size: .8rem; font-weight: 400; }
+
+.au-progress { width: 100%; height: .55rem; overflow: hidden; border-radius: var(--au-radius-pill); background: var(--au-surface-muted); }
+.au-progress__bar { display: block; height: 100%; width: var(--au-progress, 0%); border-radius: inherit; background: var(--au-accent); transition: width 240ms ease; }
+
+.au-divider { height: 1px; border: 0; background: var(--au-border); }
+.au-kbd { padding: .15rem .4rem; border: 1px solid var(--au-border); border-radius: .35rem; background: var(--au-surface-muted); color: var(--au-text-muted); font: .8em var(--au-font-mono); }
+.au-heading { margin: 0; color: var(--au-text); font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 750; }
+.au-muted { color: var(--au-text-muted); }

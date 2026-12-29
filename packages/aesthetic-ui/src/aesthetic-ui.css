@@ -1,0 +1,13 @@
+@import "./tokens.css";
+@import "./components.css";
+@import "./utilities.css";
+
+:where(html) { background: var(--au-bg); }
+:where(body) {
+  margin: 0; background: var(--au-bg); color: var(--au-text);
+  font-family: var(--au-font-sans); line-height: 1.5;
+}
+:where(*, *::before, *::after) { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@astrah-git/aesthetic-ui",
+  "version": "1.0.0",
+  "description": "A quiet, precise, framework-free UI foundation for the web.",
+  "license": "MIT",
+  "author": "AstraH-git",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AstraH-git/Aesthetic-lab.git",
+    "directory": "packages/aesthetic-ui"
+  },
+  "homepage": "https://github.com/AstraH-git/Aesthetic-lab/tree/main/packages/aesthetic-ui",
+  "bugs": {
+    "url": "https://github.com/AstraH-git/Aesthetic-lab/issues"
+  },
+  "keywords": [
+    "aesthetic-lab",
+    "aesthetic-ui",
+    "css",
+    "design-system",
+    "ui",
+    "vanilla"
+  ],
+  "type": "module",
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./src/aesthetic-ui.css",
+    "./css": "./src/aesthetic-ui.css",
+    "./tokens": "./src/tokens.css",
+    "./components": "./src/components.css",
+    "./utilities": "./src/utilities.css",
+    "./js": "./src/aesthetic-ui.js"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

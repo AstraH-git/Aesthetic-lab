@@ -1,0 +1,14 @@
+/* Aesthetic UI — layout and helper utilities */
+.au-shell { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.au-stack { display: flex; flex-direction: column; gap: var(--au-stack-gap, 1rem); }
+.au-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--au-cluster-gap, .75rem); }
+.au-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--au-grid-gap, 1rem); }
+.au-center { display: grid; place-items: center; }
+.au-text-center { text-align: center; }
+.au-muted { color: var(--au-text-muted); }
+.au-surface { background: var(--au-surface); color: var(--au-text); }
+.au-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+:where(.au-button, .au-input, .au-select, .au-textarea, a):focus-visible {
+  outline: none; box-shadow: var(--au-focus);
+}
